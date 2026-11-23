@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import ImpactStats from "@/components/ImpactStats";
 import CorePillars from "@/components/CorePillars";
 import Testimonials from "@/components/Testimonials";
+import NetZeroSection from "@/components/NetZeroSection";
 import SdgAlignmentSection from "@/components/SdgAlignmentSection";
 import PartnersSection from "@/components/PartnersSection";
 import CtaBand from "@/components/CtaBand";
@@ -13,6 +14,7 @@ import {
   getHeroSlides,
   getHomeVideoHero,
   getImpactStats,
+  getNetZeroContent,
   getPartners,
   getPillars,
   getSdgAlignments,
@@ -64,6 +66,7 @@ export default async function Home() {
     pillarsHeading,
     testimonials,
     testimonialsHeading,
+    netZero,
     sdgs,
     sdgHeading,
     partners,
@@ -79,6 +82,7 @@ export default async function Home() {
     getSectionHeading("pillars"),
     getTestimonials(),
     getSectionHeading("testimonials"),
+    getNetZeroContent(),
     getSdgAlignments(),
     getSectionHeading("sdg-alignment"),
     getPartners(),
@@ -102,6 +106,7 @@ export default async function Home() {
       <ImpactStats stats={impactStats} />
       <CorePillars pillars={pillars} heading={pillarsHeading} />
       <Testimonials items={testimonials} heading={testimonialsHeading} />
+      <NetZeroSection content={netZero} />
       <SdgAlignmentSection items={sdgs} heading={sdgHeading} />
       <PartnersSection
         partners={partners}

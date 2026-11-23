@@ -283,6 +283,42 @@ export interface SdgAlignment {
   order: number;
 }
 
+export interface NetZeroFocusArea {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface NetZeroCorporateStep {
+  step: string;
+  description: string;
+}
+
+export interface NetZeroContent {
+  eyebrow: string;
+  title: string;
+  definition: string;
+  worldGoalTitle: string;
+  worldGoalBadge: string;
+  worldGoalText: string;
+  indiaGoalTitle: string;
+  indiaGoalBadge: string;
+  indiaGoalText: string;
+  indiaPortalHighlight?: string | null;
+  ngoRoleTitle: string;
+  ngoRoleSubtitle: string;
+  focusAreas: NetZeroFocusArea[];
+  corporateApproachTitle: string;
+  corporateApproachSubtitle: string;
+  corporateSteps: NetZeroCorporateStep[];
+  modelTitle: string;
+  modelTagline: string;
+  modelFlow: string[];
+  customerCsrText: string;
+  visionQuote: string;
+  visionContext: string;
+}
+
 export interface CsrFeature {
   id: string;
   title: string;

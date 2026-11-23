@@ -26,6 +26,7 @@ import type {
   InitiativesHeroContent,
   LegalPage,
   LegalPageSummary,
+  NetZeroContent,
   NewsletterSubscribePayload,
   Partner,
   Pillar,
@@ -168,6 +169,14 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     return testimonialsMock;
   }
   return fetchJson<Testimonial[]>("/testimonials");
+}
+
+export async function getNetZeroContent(): Promise<NetZeroContent> {
+  if (!API_BASE) {
+    const { netZeroMock } = await import("./content/home.mock");
+    return netZeroMock;
+  }
+  return fetchJson<NetZeroContent>("/net-zero");
 }
 
 export async function getCta(): Promise<CtaContent> {

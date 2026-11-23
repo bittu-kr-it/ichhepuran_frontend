@@ -1,4 +1,4 @@
-import type { Category, CtaContent, HeroCarouselSettings, HeroSlide, HomeVideoHeroContent, ImpactStat, Partner, Pillar, SectionHeading, SiteSettings, Testimonial } from "../types";
+import type { Category, CtaContent, HeroCarouselSettings, HeroSlide, HomeVideoHeroContent, ImpactStat, NetZeroContent, Partner, Pillar, SectionHeading, SiteSettings, Testimonial } from "../types";
 
 const environmentCategory: Category = { slug: "environment", name: "Environment", color: "forest", order: 1 };
 const waterCategory: Category = { slug: "water", name: "Water", color: "sage", order: 2 };
@@ -247,6 +247,102 @@ export const ctaMock: CtaContent = {
   primaryCtaHref: "/get-involved#donate",
   secondaryCtaLabel: "Volunteer",
   secondaryCtaHref: "/get-involved#volunteer",
+};
+
+export const netZeroMock: NetZeroContent = {
+  eyebrow: "Climate Action & Sustainability",
+  title: "Net Zero: A Global Mission",
+  definition:
+    "Net Zero means reaching a balance between the greenhouse gases we emit and the greenhouse gases removed from the atmosphere. It does not mean simply planting trees; it requires deep reduction of emissions from energy, transport, industry, buildings, waste and consumption, alongside responsible carbon removal for emissions that cannot yet be eliminated.",
+  worldGoalTitle: "The World’s Goal",
+  worldGoalBadge: "Global Pathway · 2050",
+  worldGoalText:
+    "Under the Paris Agreement, the global effort is aimed at limiting warming to well below 2°C and pursuing 1.5°C. The UN's current climate pathway calls for global net-zero emissions around 2050, requiring rapid emission reductions this decade, a transition to clean energy, and protection and restoration of natural carbon sinks such as forests and oceans.",
+  indiaGoalTitle: "India’s Net Zero Goal",
+  indiaGoalBadge: "Target 2070 · Enhanced Commitments",
+  indiaGoalText:
+    "India has committed to achieving Net Zero emissions by 2070. Its climate targets also include reducing the emissions intensity of GDP by 45% by 2030 from 2005 levels, increasing the share of non-fossil electricity capacity to about 50% by 2030, and creating additional carbon sinks through forest and tree cover. India has subsequently set enhanced 2031–35 targets, including a 47% reduction in emissions intensity by 2035 and a 3.5–4 billion-tonne CO₂-equivalent carbon sink through forest and tree cover.",
+  indiaPortalHighlight:
+    "India also launched a Net Zero Portal in September 2026 to facilitate voluntary Net Zero commitments and disclosure by Indian entities.",
+  ngoRoleTitle: "How Can an NGO Like Ichhe Puran Participate?",
+  ngoRoleSubtitle:
+    "An NGO can become an important implementation and community partner in the Net Zero journey—not by claiming that every plantation equals carbon neutrality, but by creating measurable environmental benefits.",
+  focusAreas: [
+    {
+      title: "Large-scale plantation & native forests",
+      description:
+        "Create and maintain native tree plantations, with geo-tagging, survival monitoring and long-term maintenance.",
+      icon: "Trees",
+    },
+    {
+      title: "Water-body restoration",
+      description:
+        "Restore ponds, lakes and wetlands. Healthy ecosystems improve water security, biodiversity and climate resilience.",
+      icon: "Droplets",
+    },
+    {
+      title: "Community participation",
+      description:
+        "Involve schools, villages, youth and local communities in plantation, conservation and sustainable-lifestyle programmes.",
+      icon: "Users",
+    },
+    {
+      title: "Carbon measurement",
+      description:
+        "Develop a system to document trees planted, survival rates, area restored and estimated carbon sequestration using appropriate methodologies.",
+      icon: "BarChart3",
+    },
+    {
+      title: "Corporate climate projects",
+      description:
+        "Help companies implement verified environmental projects under their CSR and broader sustainability strategies.",
+      icon: "Building2",
+    },
+    {
+      title: "Climate education",
+      description:
+        "Conduct programmes that connect students and communities with climate action, waste reduction, water conservation and sustainable living.",
+      icon: "GraduationCap",
+    },
+  ],
+  corporateApproachTitle: "How Should Corporates Join?",
+  corporateApproachSubtitle:
+    "Corporates can participate through a “Measure → Reduce → Restore → Report” approach:",
+  corporateSteps: [
+    {
+      step: "Measure",
+      description: "Calculate their greenhouse-gas emissions and establish a baseline.",
+    },
+    {
+      step: "Reduce",
+      description: "Improve energy efficiency, shift towards renewable energy, reduce waste and adopt cleaner operations.",
+    },
+    {
+      step: "Restore",
+      description: "Support credible projects such as native forest restoration, wetland restoration and biodiversity conservation.",
+    },
+    {
+      step: "Report",
+      description: "Track measurable outcomes and transparently communicate progress rather than simply claiming “carbon neutral.”",
+    },
+  ],
+  modelTitle: "A Possible Ichhe Puran–Corporate Model",
+  modelTagline: "“Every Business Can Give Back to Mother Earth.”",
+  modelFlow: [
+    "Corporate funding",
+    "Native plantation + water-body restoration",
+    "Geo-tagging",
+    "Community participation",
+    "2–3 year maintenance",
+    "Survival monitoring",
+    "Impact report",
+  ],
+  customerCsrText:
+    "For a customer-focused CSR programme, a company could also sponsor a tree in each customer's name, with a geo-tagged plantation, maintenance and an e-certificate. This creates a tangible connection between the company's customers, CSR programme and environmental action.",
+  visionQuote:
+    "“Ichhe Puran aims to become a bridge between corporates, communities and Mother Earth—turning CSR commitments into measurable action for forests, water, biodiversity and climate resilience, while contributing to India’s journey towards Net Zero 2070.”",
+  visionContext:
+    "This positioning is particularly relevant because India's own long-term low-carbon strategy includes forest and vegetation enhancement, CO₂ removal, low-carbon development, sustainable urbanisation and low-emission industry.",
 };
 
 // Keyed by every section-heading key used across the site, not just Home's
