@@ -84,12 +84,62 @@ async function fetchWithRetry(path: string): Promise<Response> {
   throw lastError;
 }
 
-async function fetchJson<T>(path: string): Promise<T> {
-  const res = await fetchWithRetry(path);
-  if (!res.ok) {
-    throw new Error(`API request failed: ${path} (${res.status})`);
+async function getFallbackForPath(path: string): Promise<any> {
+  if (path === "/settings") return (await import("./content/home.mock")).siteSettingsMock;
+  if (path === "/hero-slides") return (await import("./content/home.mock")).heroSlidesMock;
+  if (path === "/home-video-hero") return (await import("./content/home.mock")).homeVideoHeroMock;
+  if (path === "/hero-carousel-settings") return (await import("./content/home.mock")).heroCarouselSettingsMock;
+  if (path === "/impact-stats") return (await import("./content/home.mock")).impactStatsMock;
+  if (path === "/pillars") return (await import("./content/home.mock")).pillarsMock;
+  if (path === "/testimonials") return (await import("./content/home.mock")).testimonialsMock;
+  if (path === "/net-zero") return (await import("./content/home.mock")).netZeroMock;
+  if (path === "/cta-band") return (await import("./content/home.mock")).ctaMock;
+  if (path === "/partners") return (await import("./content/home.mock")).partnersMock;
+  if (path.startsWith("/section-headings/")) {
+    const key = path.replace("/section-headings/", "");
+    return (await import("./content/home.mock")).sectionHeadingsMock[key];
   }
-  return res.json();
+  if (path === "/about-hero") return (await import("./content/about.mock")).aboutHeroMock;
+  if (path === "/about-intro") return (await import("./content/about.mock")).aboutIntroMock;
+  if (path === "/geographic-reach") return (await import("./content/about.mock")).geographicReachMock;
+  if (path === "/about-milestones") return (await import("./content/about.mock")).aboutMilestonesMock;
+  if (path === "/team") return (await import("./content/about.mock")).teamMembersMock;
+  if (path === "/trust-badges") return (await import("./content/about.mock")).trustBadgesMock;
+  if (path === "/initiatives-hero") return (await import("./content/initiatives.mock")).initiativesHeroMock;
+  if (path === "/initiatives") return (await import("./content/initiatives.mock")).initiativesMock;
+  if (path === "/categories") return (await import("./content/initiatives.mock")).categoriesMock;
+  if (path.startsWith("/seo-settings/")) return {};
+  if (path === "/impact-hero") return (await import("./content/impact.mock")).impactHeroMock;
+  if (path === "/sdg-alignments") return (await import("./content/impact.mock")).sdgAlignmentsMock;
+  if (path === "/csr-features") return (await import("./content/impact.mock")).csrFeaturesMock;
+  if (path === "/csr-partners") return (await import("./content/impact.mock")).csrPartnersMock;
+  if (path === "/carbon-stats") return (await import("./content/impact.mock")).carbonStatsMock;
+  if (path === "/gallery-hero") return (await import("./content/gallery.mock")).galleryHeroMock;
+  if (path === "/gallery-items") return (await import("./content/gallery.mock")).galleryItemsMock;
+  if (path === "/gallery-categories") return (await import("./content/gallery.mock")).galleryCategoriesMock;
+  if (path === "/get-involved-hero") return (await import("./content/getInvolved.mock")).getInvolvedHeroMock;
+  if (path === "/donation-methods") return (await import("./content/getInvolved.mock")).donationMethodsMock;
+  if (path === "/contact-hero") return (await import("./content/contact.mock")).contactHeroMock;
+  if (path === "/legal-pages") return (await import("./content/legal.mock")).legalPagesSummaryMock;
+  return null;
+}
+
+async function fetchJson<T>(path: string): Promise<T> {
+  try {
+    const res = await fetchWithRetry(path);
+    if (!res.ok) {
+      console.warn(`[fetchJson] ${path} returned ${res.status}, using mock fallback`);
+      const fallback = await getFallbackForPath(path);
+      if (fallback !== null) return fallback as T;
+      throw new Error(`API request failed: ${path} (${res.status})`);
+    }
+    return res.json();
+  } catch (err) {
+    console.warn(`[fetchJson] ${path} failed, attempting mock fallback:`, err);
+    const fallback = await getFallbackForPath(path);
+    if (fallback !== null) return fallback as T;
+    throw err;
+  }
 }
 
 // For the write/POST endpoints (forms, Razorpay). Deliberately has no
