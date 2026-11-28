@@ -262,27 +262,51 @@ export async function getInitiativesHero(): Promise<InitiativesHeroContent> {
 }
 
 export async function getInitiatives(): Promise<Initiative[]> {
-  if (!API_BASE) {
+  const getFallback = async () => {
     const { initiativesMock } = await import("./content/initiatives.mock");
     return initiativesMock;
+  };
+
+  if (!API_BASE) {
+    return getFallback();
   }
-  return fetchJson<Initiative[]>("/initiatives");
+  try {
+    const res = await fetchWithRetry("/initiatives");
+    if (!res.ok) {
+      console.warn(`[getInitiatives] Live API returned ${res.status}, using mock fallback`);
+      return getFallback();
+    }
+    return res.json();
+  } catch (err) {
+    console.warn(`[getInitiatives] Live API failed, using mock fallback:`, err);
+    return getFallback();
+  }
 }
 
 // Returns null on a genuine 404 (unknown slug) so the page can call
 // notFound() — distinct from fetchJson's generic "throw on any non-ok
 // response", since a missing initiative isn't an API failure.
 export async function getInitiative(slug: string): Promise<Initiative | null> {
-  if (!API_BASE) {
+  const getFallback = async () => {
     const { initiativesMock } = await import("./content/initiatives.mock");
     return initiativesMock.find((initiative) => initiative.id === slug) ?? null;
+  };
+
+  if (!API_BASE) {
+    return getFallback();
   }
-  const res = await fetchWithRetry(`/initiatives/${slug}`);
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    throw new Error(`API request failed: /initiatives/${slug} (${res.status})`);
+  try {
+    const res = await fetchWithRetry(`/initiatives/${slug}`);
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      console.warn(`[getInitiative] Live API returned ${res.status} for ${slug}, using mock fallback`);
+      return getFallback();
+    }
+    return res.json();
+  } catch (err) {
+    console.warn(`[getInitiative] Live API failed for ${slug}, using mock fallback:`, err);
+    return getFallback();
   }
-  return res.json();
 }
 
 export async function getCategories(): Promise<Category[]> {
@@ -394,26 +418,50 @@ export async function getContactHero(): Promise<ContactHeroContent> {
 }
 
 export async function getLegalPages(): Promise<LegalPageSummary[]> {
-  if (!API_BASE) {
+  const getFallback = async () => {
     const { legalPagesSummaryMock } = await import("./content/legal.mock");
     return legalPagesSummaryMock;
+  };
+
+  if (!API_BASE) {
+    return getFallback();
   }
-  return fetchJson<LegalPageSummary[]>("/legal-pages");
+  try {
+    const res = await fetchWithRetry("/legal-pages");
+    if (!res.ok) {
+      console.warn(`[getLegalPages] Live API returned ${res.status}, using mock fallback`);
+      return getFallback();
+    }
+    return res.json();
+  } catch (err) {
+    console.warn(`[getLegalPages] Live API failed, using mock fallback:`, err);
+    return getFallback();
+  }
 }
 
 // Returns null on a genuine 404 (unknown slug), same convention as
 // getInitiative — lets the page call notFound() instead of throwing.
 export async function getLegalPage(slug: string): Promise<LegalPage | null> {
-  if (!API_BASE) {
+  const getFallback = async () => {
     const { legalPagesMock } = await import("./content/legal.mock");
     return legalPagesMock.find((page) => page.slug === slug) ?? null;
+  };
+
+  if (!API_BASE) {
+    return getFallback();
   }
-  const res = await fetchWithRetry(`/legal-pages/${slug}`);
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    throw new Error(`API request failed: /legal-pages/${slug} (${res.status})`);
+  try {
+    const res = await fetchWithRetry(`/legal-pages/${slug}`);
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      console.warn(`[getLegalPage] Live API returned ${res.status} for ${slug}, using mock fallback`);
+      return getFallback();
+    }
+    return res.json();
+  } catch (err) {
+    console.warn(`[getLegalPage] Live API failed for ${slug}, using mock fallback:`, err);
+    return getFallback();
   }
-  return res.json();
 }
 
 export async function createDonationOrder(
